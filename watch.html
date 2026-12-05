@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090c10">
+  <title>Watching — NightPlay</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="brand" href="/"><span class="brand-mark">▶</span> NIGHTPLAY</a>
+    <a class="back-link" href="/">← Back to library</a>
+  </header>
+  <main class="wrap watch-wrap">
+    <div id="watchInfo" class="watch-info"><div class="eyebrow">NOW PLAYING</div><h1>Loading…</h1></div>
+    <section class="video-frame">
+      <video id="video" controls playsinline preload="metadata"></video>
+    </section>
+    <div class="player-tools">
+      <label class="quality-select">Quality
+        <select id="qualitySelect" aria-label="Video quality"></select>
+      </label>
+      <span id="playerStatus" class="muted">Select a quality to play.</span>
+    </div>
+    <p class="hint">If one quality does not play, try another encode. For best compatibility use H.264 + AAC MP4.</p>
+  </main>
+  <script src="/js/watch.js"></script>
+</body>
+</html>

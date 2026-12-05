@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090c10">
+  <title>NightPlay — Admin</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header class="topbar wrap">
+    <a class="brand" href="/"><span class="brand-mark">▶</span> NIGHTPLAY</a>
+    <nav class="nav"><a href="/">View website</a></nav>
+  </header>
+
+  <main class="wrap admin-wrap">
+    <div class="eyebrow">CONTENT MANAGEMENT</div>
+    <h1>Admin panel</h1>
+    <p class="muted">Upload your own licensed videos and provide separate encodes for each quality.</p>
+
+    <section id="loginPanel" class="panel narrow">
+      <h2>Admin login</h2>
+      <form id="loginForm">
+        <label>Admin password<input id="adminPassword" type="password" autocomplete="current-password" required></label>
+        <button class="btn btn-primary" type="submit">Sign in</button>
+        <p id="loginMessage" class="form-message" role="status"></p>
+      </form>
+    </section>
+
+    <section id="adminPanel" class="hidden">
+      <div class="panel">
+        <div class="section-heading"><h2>Upload a video</h2><button id="logoutBtn" class="btn btn-quiet">Sign out</button></div>
+        <form id="uploadForm">
+          <div class="form-grid">
+            <label>Title<input name="title" maxlength="120" required placeholder="Example: My Movie"></label>
+            <label>Category<select name="category" required><option value="Movie">Movie</option><option value="Web Series">Web Series</option></select></label>
+          </div>
+          <label>Description<textarea name="description" rows="3" maxlength="1000" placeholder="Short description"></textarea></label>
+          <label>Poster image URL (optional)<input name="poster" type="url" placeholder="https://example.com/poster.jpg"></label>
+          <div class="quality-fields">
+            <label>1080p video file<input name="video1080" type="file" accept=".mp4,.webm,.ogv,video/mp4,video/webm"></label>
+            <label>720p video file<input name="video720" type="file" accept=".mp4,.webm,.ogv,video/mp4,video/webm"></label>
+            <label>480p video file<input name="video480" type="file" accept=".mp4,.webm,.ogv,video/mp4,video/webm"></label>
+          </div>
+          <p class="hint">Upload at least one file. Each quality should be a separately encoded version of the same video. Recommended: MP4 with H.264 video and AAC audio.</p>
+          <button id="uploadBtn" class="btn btn-primary" type="submit">Upload to library</button>
+          <p id="uploadMessage" class="form-message" role="status"></p>
+        </form>
+      </div>
+      <div class="panel">
+        <div class="section-heading"><h2>Library</h2><button id="refreshBtn" class="btn btn-quiet">Refresh</button></div>
+        <div id="adminLibrary" class="admin-library">Loading…</div>
+      </div>
+    </section>
+  </main>
+  <script src="/js/admin.js"></script>
+</body>
+</html>
