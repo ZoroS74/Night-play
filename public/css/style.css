@@ -874,3 +874,382 @@ button {
     width: 100%;
   }
 }
+
+
+/* =========================================
+   NIGHTPLAY WATCH PAGE - RESPONSIVE RED THEME
+========================================= */
+
+.watch-page {
+  width: 100%;
+  min-height: 100vh;
+  padding: 0 0 30px;
+  background: #080808;
+  color: #fff;
+  overflow-x: hidden;
+}
+
+.watch-page .watch-topbar {
+  width: 100%;
+  padding: 14px 5%;
+}
+
+.watch-page .watch-wrap {
+  width: 92%;
+  max-width: 1100px;
+  margin: 25px auto;
+}
+
+.watch-page .watch-heading {
+  margin-bottom: 22px;
+}
+
+.watch-page .watch-heading h1 {
+  font-size: clamp(23px, 4vw, 34px);
+  margin: 8px 0;
+}
+
+.watch-page .movie-meta {
+  display: flex;
+  gap: 12px;
+  color: #e50914;
+  font-size: 12px;
+  margin: 10px 0;
+}
+
+.watch-page .watch-series {
+  padding: 18px;
+  margin: 20px 0;
+  background: #141414;
+  border: 1px solid #4b1717;
+  border-radius: 12px;
+}
+
+.watch-page .watch-select-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.watch-page label {
+  display: block;
+  color: #ddd;
+  font-size: 14px;
+}
+
+.watch-page select {
+  width: 100%;
+  min-width: 0;
+  padding: 10px 12px;
+  margin-top: 6px;
+  background: #202020;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 7px;
+  font-size: 14px;
+}
+
+.watch-page .episode-navigation {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.watch-page .watch-action {
+  padding: 10px 15px;
+  font-size: 14px;
+}
+
+.watch-page button:disabled {
+  opacity: .45;
+  cursor: not-allowed;
+}
+
+.watch-page .auto-next-label {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.watch-page .episode-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 10px;
+  margin-top: 15px;
+  padding: 12px;
+  background: #101010;
+  border-radius: 9px;
+}
+
+.watch-page .episode-item {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 5px;
+  padding: 12px;
+  background: #202020;
+  border: 1px solid #444;
+  border-radius: 7px;
+  color: white;
+  font-size: 13px;
+  text-align: left;
+}
+
+.watch-page .episode-item.active {
+  background: #390d10;
+  border-color: #e50914;
+}
+
+.watch-page .episode-number {
+  color: #ff343d;
+  font-weight: bold;
+}
+
+/* PLAYER */
+
+.watch-page .watch-player-section {
+  width: 100%;
+  margin-top: 25px;
+}
+
+.watch-page .watch-player-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 12px;
+}
+
+.watch-page .watch-player-heading h2 {
+  font-size: 20px;
+}
+
+.watch-page .hd-badge {
+  color: #ff3038;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+.watch-page .video-frame {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #000;
+  border: 1px solid #333;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.watch-page .video-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-height: none;
+  object-fit: contain;
+  background: #000;
+}
+
+/* CENTER PLAY */
+
+.watch-page .center-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 50%;
+  background: #e50914;
+  color: white;
+  font-size: 23px;
+  z-index: 3;
+}
+
+.watch-page .center-play:hover {
+  background: #a9000a;
+}
+
+/* CUSTOM CONTROLS */
+
+.watch-page .custom-controls {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 4;
+  padding: 12px;
+  background: linear-gradient(transparent, rgba(0,0,0,.95));
+}
+
+.watch-page .progress-bar {
+  display: block;
+  width: 100%;
+  height: 5px;
+  margin: 0 0 12px;
+  padding: 0;
+  accent-color: #e50914;
+  cursor: pointer;
+}
+
+.watch-page .control-top {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 9px;
+}
+
+.watch-page .control-btn {
+  width: 36px;
+  height: 34px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  border: 0;
+  border-radius: 6px;
+  background: #e50914;
+  color: white;
+}
+
+.watch-page #currentTime {
+  color: white;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+.watch-page .control-spacer {
+  flex: 1;
+}
+
+.watch-page .control-top select {
+  width: auto;
+  max-width: 105px;
+  min-width: 70px;
+  margin: 0;
+  padding: 7px;
+  font-size: 12px;
+}
+
+.watch-page #volumeSlider {
+  width: 75px;
+  height: 5px;
+  padding: 0;
+  accent-color: #e50914;
+}
+
+.watch-page .skip-intro {
+  position: absolute;
+  right: 15px;
+  bottom: 75px;
+  z-index: 5;
+  padding: 9px 13px;
+  background: #e50914;
+  color: white;
+  border: 0;
+  border-radius: 6px;
+}
+
+/* HIDE EXTRA QUALITY DROPDOWN */
+
+.watch-page .player-tools .quality-select {
+  display: none;
+}
+
+.watch-page .player-tools {
+  padding: 12px 0;
+  color: #aaa;
+  font-size: 13px;
+}
+
+.watch-page .footer {
+  width: 92%;
+  max-width: 1100px;
+  margin: 30px auto 0;
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .watch-page .watch-wrap {
+    width: 94%;
+    margin-top: 18px;
+  }
+
+  .watch-page .watch-series {
+    padding: 13px;
+  }
+
+  .watch-page .watch-select-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .watch-page .episode-navigation {
+    gap: 7px;
+  }
+
+  .watch-page .watch-action {
+    flex: 1;
+    min-width: 0;
+    padding: 10px 7px;
+    font-size: 12px;
+  }
+
+  .watch-page .auto-next-label {
+    font-size: 12px;
+  }
+
+  .watch-page .custom-controls {
+    padding: 7px;
+  }
+
+  .watch-page .control-top {
+    gap: 6px;
+  }
+
+  .watch-page .control-btn {
+    width: 31px;
+    height: 30px;
+    font-size: 14px;
+  }
+
+  .watch-page #currentTime {
+    font-size: 10px;
+  }
+
+  .watch-page .control-top select {
+    max-width: 78px;
+    min-width: 60px;
+    font-size: 10px;
+  }
+
+  .watch-page #volumeSlider {
+    width: 48px;
+  }
+
+  .watch-page .episode-list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+/* HOMEPAGE POSTER SIZE */
+
+@media (max-width: 700px) {
+  body:not(.watch-page) .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px;
+  }
+
+  body:not(.watch-page) .movie-card img,
+  body:not(.watch-page) .series-card img {
+    width: 100%;
+    aspect-ratio: 2 / 3;
+    object-fit: cover;
+  }
+}
