@@ -1033,3 +1033,34 @@ a {
     font-size: 19px;
   }
 }
+
+
+/* NIGHTPLAY ADMIN BACKGROUND FIX */
+
+html,
+body.admin-page {
+  min-height: 100vh !important;
+  background-color: #080b12 !important;
+}
+
+body.admin-page {
+  background-image:
+    radial-gradient(
+      ellipse at 50% 0%,
+      #26385e 0%,
+      #111a2b 45%,
+      #080b12 100%
+    ) !important;
+  background-repeat: no-repeat !important;
+  background-attachment: fixed !important;
+  background-size: cover !important;
+}
+
+body.admin-page main,
+body.admin-page .admin-wrap {
+  background: transparent !important;
+}
+
+body.admin-page .panel {
+  background: rgba(17, 26, 41, 0.94) !important;
+}
