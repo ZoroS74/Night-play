@@ -1,49 +1,127 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090c10">
-  <title>NightPlay — Movies & Series</title>
+  <meta name="theme-color" content="#080b12">
+  <meta name="description" content="NightPlay - Your personal movie and web series library.">
+  <title>NightPlay | Movies & Web Series</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <header class="topbar wrap">
-    <a class="brand" href="/"><span class="brand-mark">▶</span> NIGHTPLAY</a>
-    <nav class="nav">
-      <a href="#movies">Movies</a>
-      <a href="#series">Web Series</a>
-      <a class="admin-link" href="/admin.html">Admin</a>
-    </nav>
-  </header>
 
-  <main class="wrap">
-    <section class="hero">
-      <div class="eyebrow">YOUR PERSONAL STREAMING LIBRARY</div>
-      <h1>Find your next <span>watch.</span></h1>
-      <p>Movies and web series, all in one place.</p>
-      <div class="search-row">
-        <input id="searchInput" type="search" placeholder="Search titles..." aria-label="Search titles">
-        <button id="searchBtn" class="btn btn-primary">Search</button>
+<header class="topbar wrap">
+  <a class="brand" href="/">
+    <span class="brand-mark">▶</span>
+    NIGHTPLAY
+  </a>
+
+  <nav class="nav">
+    <a href="/">Home</a>
+    <a href="#movies">Movies</a>
+    <a href="#series">Web Series</a>
+    <a class="admin-link" href="/admin.html">Admin</a>
+  </nav>
+</header>
+
+<main>
+
+  <section class="hero wrap">
+    <div class="eyebrow">WELCOME TO NIGHTPLAY</div>
+
+    <h1>
+      Your next favourite
+      <span>story starts here.</span>
+    </h1>
+
+    <p>
+      Discover movies and web series in your personal streaming library.
+    </p>
+
+    <div class="search-row">
+      <input
+        id="searchInput"
+        type="search"
+        placeholder="Search movies and series..."
+        aria-label="Search movies and series"
+      >
+      <button id="searchBtn" class="btn btn-primary">
+        Search
+      </button>
+    </div>
+
+    <div class="hero-tags">
+      <span>Movies</span>
+      <span>Web Series</span>
+      <span>HD Library</span>
+    </div>
+  </section>
+
+  <section class="wrap featured-section">
+    <div class="featured-content">
+      <div class="eyebrow">YOUR ENTERTAINMENT HUB</div>
+      <h2>Watch what you love.</h2>
+      <p>
+        Explore your collection and continue discovering new stories.
+      </p>
+      <a href="#movies" class="btn btn-primary">
+        Explore Library
+      </a>
+    </div>
+  </section>
+
+  <section class="wrap catalog-section" id="movies">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">EXPLORE COLLECTION</div>
+        <h2>Movies</h2>
       </div>
-    </section>
+      <span id="movieCount" class="count">0 titles</span>
+    </div>
 
-    <section class="catalog-section" id="movies">
-      <div class="section-heading"><div><div class="eyebrow">EXPLORE</div><h2>Movies</h2></div><span id="movieCount" class="count">0 titles</span></div>
-      <div id="movieGrid" class="grid"><div class="empty">Loading movies…</div></div>
-    </section>
+    <div id="movieGrid" class="grid">
+      <div class="empty">Loading movies...</div>
+    </div>
+  </section>
 
-    <section class="catalog-section" id="series">
-      <div class="section-heading"><div><div class="eyebrow">BINGE-WORTHY</div><h2>Web Series</h2></div><span id="seriesCount" class="count">0 titles</span></div>
-      <div id="seriesGrid" class="grid"><div class="empty">Loading series…</div></div>
-    </section>
-    <p id="globalEmpty" class="empty hidden">No videos have been uploaded yet. Admin can add videos from the Admin page.</p>
-  </main>
+  <section class="wrap catalog-section" id="series">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">EPISODE COLLECTION</div>
+        <h2>Web Series</h2>
+      </div>
+      <span id="seriesCount" class="count">0 titles</span>
+    </div>
 
-  <footer class="wrap footer">
-    <span>© <span id="year"></span> NightPlay</span>
-    <span>Only upload and stream videos you own or are authorized to distribute.</span>
-  </footer>
-  <script src="/js/app.js"></script>
+    <div id="seriesGrid" class="grid">
+      <div class="empty">Loading web series...</div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <p id="globalEmpty" class="empty hidden">
+      Your library is empty. Add your own or authorized videos from the Admin Panel.
+    </p>
+  </section>
+
+</main>
+
+<footer class="wrap footer">
+  <div>
+    <strong>NIGHTPLAY</strong>
+    <p>Your personal entertainment library.</p>
+  </div>
+
+  <div>
+    <a href="/admin.html">Admin Panel</a>
+    <p>Only authorized video content is supported.</p>
+  </div>
+
+  <span>© <span id="year"></span> NightPlay</span>
+</footer>
+
+<script src="/js/app.js"></script>
+
 </body>
 </html>
