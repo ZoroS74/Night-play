@@ -1,58 +1,174 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090c10">
-  <title>NightPlay — Admin</title>
+  <title>NightPlay Admin</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
 <body>
-  <header class="topbar wrap">
-    <a class="brand" href="/"><span class="brand-mark">▶</span> NIGHTPLAY</a>
-    <nav class="nav"><a href="/">View website</a></nav>
-  </header>
 
-  <main class="wrap admin-wrap">
-    <div class="eyebrow">CONTENT MANAGEMENT</div>
-    <h1>Admin panel</h1>
-    <p class="muted">Upload your own licensed videos and provide separate encodes for each quality.</p>
+<header class="topbar wrap">
+  <a class="brand" href="/">▶ NIGHTPLAY</a>
+  <nav class="nav"><a href="/">View Website</a></nav>
+</header>
 
-    <section id="loginPanel" class="panel narrow">
-      <h2>Admin login</h2>
-      <form id="loginForm">
-        <label>Admin password<input id="adminPassword" type="password" autocomplete="current-password" required></label>
-        <button class="btn btn-primary" type="submit">Sign in</button>
-        <p id="loginMessage" class="form-message" role="status"></p>
+<main class="wrap admin-wrap">
+  <div class="eyebrow">NIGHTPLAY MANAGEMENT</div>
+  <h1>Admin Dashboard</h1>
+  <p class="muted">Manage your authorized movies and web series.</p>
+
+  <section id="loginPanel" class="panel narrow">
+    <h2>Admin Login</h2>
+    <form id="loginForm">
+      <label>Admin Password
+        <input id="adminPassword" type="password" required>
+      </label>
+      <button class="btn btn-primary" type="submit">Sign In</button>
+      <p id="loginMessage" class="form-message"></p>
+    </form>
+  </section>
+
+  <section id="adminPanel" class="hidden">
+
+    <div class="panel">
+      <div class="section-heading">
+        <h2>Upload Movie</h2>
+        <button id="logoutBtn" class="btn btn-quiet">Sign Out</button>
+      </div>
+
+      <form id="uploadForm">
+        <input type="hidden" name="category" value="Movie">
+
+        <label>Movie Title
+          <input name="title" maxlength="120" required>
+        </label>
+
+        <label>Description
+          <textarea name="description" rows="3"></textarea>
+        </label>
+
+        <label>Poster URL
+          <input name="poster" type="url">
+        </label>
+
+        <div class="quality-fields">
+          <label>1080p
+            <input name="video1080" type="file" accept="video/*">
+          </label>
+          <label>720p
+            <input name="video720" type="file" accept="video/*">
+          </label>
+          <label>480p
+            <input name="video480" type="file" accept="video/*">
+          </label>
+        </div>
+
+        <p class="hint">Upload at least one video file that you own or are authorized to distribute.</p>
+        <button id="uploadBtn" class="btn btn-primary">Upload Movie</button>
+        <p id="uploadMessage" class="form-message"></p>
       </form>
-    </section>
+    </div>
 
-    <section id="adminPanel" class="hidden">
-      <div class="panel">
-        <div class="section-heading"><h2>Upload a video</h2><button id="logoutBtn" class="btn btn-quiet">Sign out</button></div>
-        <form id="uploadForm">
-          <div class="form-grid">
-            <label>Title<input name="title" maxlength="120" required placeholder="Example: My Movie"></label>
-            <label>Category<select name="category" required><option value="Movie">Movie</option><option value="Web Series">Web Series</option></select></label>
-          </div>
-          <label>Description<textarea name="description" rows="3" maxlength="1000" placeholder="Short description"></textarea></label>
-          <label>Poster image URL (optional)<input name="poster" type="url" placeholder="https://example.com/poster.jpg"></label>
-          <div class="quality-fields">
-            <label>1080p video file<input name="video1080" type="file" accept=".mp4,.webm,.ogv,video/mp4,video/webm"></label>
-            <label>720p video file<input name="video720" type="file" accept=".mp4,.webm,.ogv,video/mp4,video/webm"></label>
-            <label>480p video file<input name="video480" type="file" accept=".mp4,.webm,.ogv,video/mp4,video/webm"></label>
-          </div>
-          <p class="hint">Upload at least one file. Each quality should be a separately encoded version of the same video. Recommended: MP4 with H.264 video and AAC audio.</p>
-          <button id="uploadBtn" class="btn btn-primary" type="submit">Upload to library</button>
-          <p id="uploadMessage" class="form-message" role="status"></p>
-        </form>
+    <div class="panel">
+      <h2>Create Web Series</h2>
+      <form id="seriesForm">
+        <label>Series Name
+          <input name="title" required maxlength="120">
+        </label>
+        <label>Description
+          <textarea name="description" rows="3"></textarea>
+        </label>
+        <label>Poster URL
+          <input name="poster" type="url">
+        </label>
+        <button id="seriesBtn" class="btn btn-primary">Create Series</button>
+        <p id="seriesMessage" class="form-message"></p>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>Add Season</h2>
+      <form id="seasonForm">
+        <label>Select Series
+          <select id="seasonSeries" required>
+            <option value="">Select a series</option>
+          </select>
+        </label>
+        <label>Season Number
+          <input name="seasonNumber" type="number" min="1" max="100" required>
+        </label>
+        <button class="btn btn-primary">Add Season</button>
+        <p id="seasonMessage" class="form-message"></p>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>Add Episode</h2>
+      <form id="episodeForm">
+        <label>Select Series
+          <select id="episodeSeries" required>
+            <option value="">Select a series</option>
+          </select>
+        </label>
+
+        <label>Select Season
+          <select id="episodeSeason" required>
+            <option value="">Select a season</option>
+          </select>
+        </label>
+
+        <label>Episode Number
+          <input name="episodeNumber" type="number" min="1" required>
+        </label>
+
+        <label>Episode Title
+          <input name="title" required maxlength="120">
+        </label>
+
+        <label>Description
+          <textarea name="description" rows="2"></textarea>
+        </label>
+
+        <div class="form-grid">
+          <label>Intro Start (seconds)
+            <input name="introStart" type="number" min="0" step="1" placeholder="Optional">
+          </label>
+          <label>Intro End (seconds)
+            <input name="introEnd" type="number" min="0" step="1" placeholder="Optional">
+          </label>
+        </div>
+
+        <div class="quality-fields">
+          <label>1080p
+            <input name="video1080" type="file" accept="video/*">
+          </label>
+          <label>720p
+            <input name="video720" type="file" accept="video/*">
+          </label>
+          <label>480p
+            <input name="video480" type="file" accept="video/*">
+          </label>
+        </div>
+
+        <button id="episodeBtn" class="btn btn-primary">Upload Episode</button>
+        <p id="episodeMessage" class="form-message"></p>
+      </form>
+    </div>
+
+    <div class="panel">
+      <div class="section-heading">
+        <h2>Content Library</h2>
+        <button id="refreshBtn" class="btn btn-quiet">Refresh</button>
       </div>
-      <div class="panel">
-        <div class="section-heading"><h2>Library</h2><button id="refreshBtn" class="btn btn-quiet">Refresh</button></div>
-        <div id="adminLibrary" class="admin-library">Loading…</div>
-      </div>
-    </section>
-  </main>
-  <script src="/js/admin.js"></script>
+      <div id="adminLibrary" class="admin-library">Loading...</div>
+    </div>
+
+  </section>
+</main>
+
+<script src="/js/admin.js"></script>
 </body>
 </html>
