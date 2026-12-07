@@ -147,9 +147,11 @@ function cleanupUploadedFiles(files) {
 
 // Public API
 
+
 app.get("/api/videos", (_req, res) => {
   const items = readCatalog().map(item => ({
     id: item.id,
+    type: item.type || "Movie",
     title: item.title,
     category: item.category,
     description: item.description || "",
@@ -161,6 +163,7 @@ app.get("/api/videos", (_req, res) => {
 
   res.json(items);
 });
+
 
 app.get("/api/videos/:id", (req, res) => {
   const item = readCatalog().find(v => v.id === req.params.id);
