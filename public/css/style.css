@@ -807,3 +807,217 @@ img {
 }
 
 /* END NIGHTPLAY STYLESHEET */
+
+/* ===== NIGHTPLAY ADMIN DASHBOARD ===== */
+
+.admin-wrap {
+  padding-top: 35px;
+  padding-bottom: 60px;
+}
+
+.admin-wrap h1 {
+  font-size: clamp(28px, 5vw, 42px);
+  margin: 10px 0;
+}
+
+.admin-wrap .muted,
+.muted {
+  color: #9ca3af;
+}
+
+.panel {
+  background: #111923;
+  border: 1px solid #263344;
+  border-radius: 14px;
+  padding: 24px;
+  margin: 24px 0;
+  min-width: 0;
+}
+
+.panel h2 {
+  font-size: 21px;
+  margin: 0 0 20px;
+}
+
+.panel label {
+  display: block;
+  color: #dce4ee;
+  font-size: 14px;
+  font-weight: 600;
+  margin: 16px 0;
+}
+
+.panel input,
+.panel textarea,
+.panel select {
+  display: block;
+  width: 100%;
+  box-sizing: border-box;
+  margin-top: 8px;
+  padding: 13px;
+  border: 1px solid #354458;
+  border-radius: 8px;
+  background: #080e16;
+  color: #fff;
+  font: inherit;
+  outline: none;
+}
+
+.panel input:focus,
+.panel textarea:focus,
+.panel select:focus {
+  border-color: #e50914;
+}
+
+.panel input[type="file"] {
+  padding: 10px;
+  font-size: 13px;
+}
+
+.panel textarea {
+  resize: vertical;
+}
+
+.narrow {
+  max-width: 480px;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.btn {
+  padding: 12px 20px;
+  border: 0;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.btn-primary {
+  background: #e50914;
+  color: white;
+}
+
+.btn-quiet {
+  background: #263344;
+  color: white;
+}
+
+.btn:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.quality-fields,
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+
+.form-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.hint,
+.form-message {
+  color: #aab6c5;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.form-message {
+  color: #65d6a0;
+  min-height: 18px;
+}
+
+.admin-library {
+  display: grid;
+  gap: 12px;
+}
+
+.admin-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 16px;
+  padding: 16px;
+  border: 1px solid #29394c;
+  border-radius: 10px;
+  background: #0b121b;
+}
+
+.admin-row strong,
+.admin-row small {
+  display: block;
+}
+
+.admin-row small {
+  margin-top: 6px;
+  color: #9ca3af;
+}
+
+.admin-row details {
+  margin-top: 12px;
+  color: #cbd5e1;
+}
+
+.admin-row summary {
+  cursor: pointer;
+  padding: 7px 0;
+}
+
+.admin-row ul {
+  padding-left: 22px;
+  line-height: 1.8;
+}
+
+.delete-btn {
+  background: #7f1d1d;
+  color: white;
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 14px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.empty {
+  padding: 25px;
+  text-align: center;
+  color: #9ca3af;
+  border: 1px dashed #354458;
+  border-radius: 10px;
+}
+
+@media (max-width: 600px) {
+  .panel {
+    padding: 17px;
+  }
+
+  .quality-fields,
+  .form-grid {
+    grid-template-columns: 1fr;
+    gap: 4px;
+  }
+
+  .section-heading {
+    align-items: flex-start;
+  }
+
+  .admin-row {
+    flex-direction: column;
+  }
+
+  .delete-btn {
+    width: 100%;
+  }
+}
