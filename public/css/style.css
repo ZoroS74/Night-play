@@ -1253,3 +1253,74 @@ button {
     object-fit: cover;
   }
 }
+
+/* NightPlay Homepage Layout Fix */
+
+html,
+body {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body.home-page {
+  width: 100%;
+  min-width: 320px;
+  overflow-x: hidden;
+  background: #080b12;
+  color: #ffffff;
+  box-sizing: border-box;
+}
+
+.home-page *,
+.home-page *::before,
+.home-page *::after {
+  box-sizing: border-box;
+}
+
+.home-page main {
+  width: 100%;
+}
+
+.home-page .wrap {
+  width: calc(100% - 36px);
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.home-page .hero,
+.home-page .featured-section,
+.home-page .catalog-section,
+.home-page .footer {
+  width: calc(100% - 36px);
+  max-width: 1200px;
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.home-page .grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 20px;
+  width: 100%;
+}
+
+.home-page img {
+  max-width: 100%;
+}
+
+@media (max-width: 600px) {
+  .home-page .wrap,
+  .home-page .hero,
+  .home-page .featured-section,
+  .home-page .catalog-section,
+  .home-page .footer {
+    width: calc(100% - 28px);
+  }
+
+  .home-page .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+}
