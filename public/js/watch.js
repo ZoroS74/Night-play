@@ -1,471 +1,487 @@
 
 const video = document.getElementById("video");
-const qualitySelect = document.getElementById("qualitySelect");
-const statusEl = document.getElementById("playerStatus");
 
-const movieHero = document.getElementById("movieHero");
-const moviePoster = document.getElementById("moviePoster");
-const movieTitle = document.getElementById("movieTitle");
-const movieCategory = document.getElementById("movieCategory");
-const movieDescription = document.getElementById("movieDescription");
-const playMovieBtn = document.getElementById("playMovieBtn");
-const playerTitle = document.getElementById("playerTitle");
-
-const infoEl = document.getElementById("watchInfo");
-const seriesControls = document.getElementById("seriesControls");
-const seasonSelect = document.getElementById("seasonSelect");
-const episodeSelect = document.getElementById("episodeSelect");
-const episodeDescription = document.getElementById("episodeDescription");
-
-const relatedMovies = document.getElementById("relatedMovies");
-
+const videoFrame = document.querySelector(".video-frame");
 const centerPlay = document.getElementById("centerPlay");
 const playPauseBtn = document.getElementById("playPauseBtn");
+const currentTimeEl = document.getElementById("currentTime");
+const progressBar = document.getElementById("progressBar");
+const volumeSlider = document.getElementById("volumeSlider");
 const muteBtn = document.getElementById("muteBtn");
 const fullscreenBtn = document.getElementById("fullscreenBtn");
-const progressBar = document.getElementById("progressBar");
-const videoTime = document.getElementById("currentTime");
-const videoFrame = document.getElementById("videoFrame");
+const playerQuality = document.getElementById("playerQuality");
+const qualitySelect = document.getElementById("qualitySelect");
+const playerStatus = document.getElementById("playerStatus");
 
-const id = new URLSearchParams(location.search).get("id");
+// Movie and series elements
+const titleEl = document.getElementById("movieTitle");
+const descriptionEl = document.getElementById("movieDescription");
+const posterEl = document.getElementById("moviePoster");
+const seasonSelect = document.getElementById("seasonSelect");
+const episodeSelect = document.getElementById("episodeSelect");
+const relatedContainer = document.getElementById("relatedMovies");
 
-let currentSources = {};
-let currentItem = null;
+let currentSources = [];
+let currentVideoData = null;
 let currentEpisode = null;
-let activeQuality = "";
-let qualityLoadToken = 0;
+let lastVolume = 1;
+let loadToken = 0;
 
-function escapeHTML(value = "") {
-  return String(value).replace(/[&<>"']/g, ch => ({
-    "&": "&amp;",
-    "<": "&lt;",
-    ">": "&gt;",
-    '"': "&quot;",
-    "'": "&#39;"
-  }[ch]));
+// -----------------------------
+// BASIC HELPERS
+// -----------------------------
+
+function getVideoId() {
+  return new URLSearchParams(window.location.search).get("id");
 }
 
-function showError(message) {
-  infoEl.classList.remove("hidden");
-  infoEl.innerHTML = `
-    <div class="eyebrow">PLAYBACK ERROR</div>
-    <h1>${escapeHTML(message)}</h1>
-  `;
-  statusEl.textContent = message;
+function showStatus(message) {
+  if (playerStatus) {
+    playerStatus.textContent = message;
+  }
 }
 
 function formatTime(seconds) {
-  if (!Number.isFinite(seconds)) return "0:00";
+  if (!Number.isFinite(seconds)) return "00:00";
 
   const mins = Math.floor(seconds / 60);
   const secs = Math.floor(seconds % 60);
 
-  return `${mins}:${String(secs).padStart(2, "0")}`;
+  return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
 }
+
+function setPlayButton() {
+  const paused = video.paused;
+
+  if (playPauseBtn) {
+    playPauseBtn.textContent = paused ? "▶" : "Ⅱ";
+  }
+
+  if (centerPlay) {
+    centerPlay.style.display = paused ? "flex" : "none";
+  }
+}
+
+// -----------------------------
+// PLAY / PAUSE
+// -----------------------------
+
+async function togglePlay() {
+  if (!video.src) return;
+
+  try {
+    if (video.paused) {
+      await video.play();
+    } else {
+      video.pause();
+    }
+  } catch (error) {
+    showStatus("Video play nahi ho pa raha hai.");
+    console.error(error);
+  }
+
+  setPlayButton();
+}
+
+if (centerPlay) {
+  centerPlay.addEventListener("click", togglePlay);
+}
+
+if (playPauseBtn) {
+  playPauseBtn.addEventListener("click", togglePlay);
+}
+
+video.addEventListener("play", setPlayButton);
+video.addEventListener("pause", setPlayButton);
+video.addEventListener("ended", setPlayButton);
+
+// -----------------------------
+// TIME AND PROGRESS
+// -----------------------------
 
 function updateTime() {
   const current = video.currentTime || 0;
   const duration = video.duration || 0;
 
-  videoTime.textContent =
-    `${formatTime(current)} / ${formatTime(duration)}`;
+  if (currentTimeEl) {
+    currentTimeEl.textContent =
+      `${formatTime(current)} / ${formatTime(duration)}`;
+  }
 
-  progressBar.value = duration
-    ? (current / duration) * 100
-    : 0;
-}
-
-function updatePlayButtons() {
-  const playing = !video.paused;
-
-  playPauseBtn.textContent = playing ? "❚❚" : "▶";
-  playPauseBtn.setAttribute(
-    "aria-label",
-    playing ? "Pause" : "Play"
-  );
-
-  centerPlay.classList.toggle("is-hidden", playing);
-}
-
-function togglePlay() {
-  if (video.paused) {
-    video.play().catch(() => {
-      statusEl.textContent = "Press play to start the video.";
-    });
-  } else {
-    video.pause();
+  if (progressBar && duration > 0) {
+    progressBar.value = (current / duration) * 100;
   }
 }
-
-function toggleMute() {
-  video.muted = !video.muted;
-  muteBtn.textContent = video.muted ? "🔇" : "🔊";
-}
-
-async function toggleFullscreen() {
-  try {
-    if (!document.fullscreenElement) {
-      if (videoFrame.requestFullscreen) {
-        await videoFrame.requestFullscreen();
-      } else if (video.webkitEnterFullscreen) {
-        video.webkitEnterFullscreen();
-      }
-    } else {
-      await document.exitFullscreen();
-    }
-  } catch (error) {
-    console.error("Fullscreen:", error);
-  }
-}
-
-centerPlay.addEventListener("click", togglePlay);
-playPauseBtn.addEventListener("click", togglePlay);
-muteBtn.addEventListener("click", toggleMute);
-fullscreenBtn.addEventListener("click", toggleFullscreen);
-
-video.addEventListener("click", togglePlay);
-
-video.addEventListener("play", updatePlayButtons);
-video.addEventListener("pause", updatePlayButtons);
-video.addEventListener("ended", updatePlayButtons);
 
 video.addEventListener("timeupdate", updateTime);
 video.addEventListener("loadedmetadata", updateTime);
 video.addEventListener("durationchange", updateTime);
 
-progressBar.addEventListener("input", () => {
-  if (!Number.isFinite(video.duration)) return;
-
-  video.currentTime =
-    (Number(progressBar.value) / 100) * video.duration;
-});
-
-video.addEventListener("volumechange", () => {
-  muteBtn.textContent = video.muted || video.volume === 0
-    ? "🔇"
-    : "🔊";
-});
-
-document.addEventListener("fullscreenchange", () => {
-  fullscreenBtn.textContent =
-    document.fullscreenElement ? "⛶" : "⛶";
-});
-
-function getQualities(sources) {
-  return ["1080p", "720p", "480p"]
-    .filter(q => sources && sources[q]);
+if (progressBar) {
+  progressBar.addEventListener("input", () => {
+    if (video.duration > 0) {
+      video.currentTime =
+        (Number(progressBar.value) / 100) * video.duration;
+    }
+  });
 }
 
-function loadSources(sources, keepTime = false) {
-  currentSources = sources || {};
+// -----------------------------
+// VOLUME AND MUTE
+// -----------------------------
 
-  const qualities = getQualities(currentSources);
+function updateVolumeUI() {
+  if (volumeSlider) {
+    volumeSlider.value = video.muted ? 0 : video.volume;
+  }
 
-  qualitySelect.innerHTML = "";
+  if (muteBtn) {
+    muteBtn.textContent =
+      video.muted || video.volume === 0 ? "🔇" : "🔊";
+  }
+}
 
-  if (!qualities.length) {
-    qualityLoadToken++;
+if (volumeSlider) {
+  volumeSlider.addEventListener("input", () => {
+    video.volume = Number(volumeSlider.value);
+    video.muted = video.volume === 0;
 
-    video.pause();
+    if (video.volume > 0) {
+      lastVolume = video.volume;
+    }
+
+    updateVolumeUI();
+  });
+}
+
+if (muteBtn) {
+  muteBtn.addEventListener("click", () => {
+    if (video.muted || video.volume === 0) {
+      video.muted = false;
+      video.volume = lastVolume || 1;
+    } else {
+      lastVolume = video.volume;
+      video.muted = true;
+    }
+
+    updateVolumeUI();
+  });
+}
+
+video.addEventListener("volumechange", updateVolumeUI);
+
+video.volume = 1;
+updateVolumeUI();
+
+// -----------------------------
+// FULLSCREEN
+// -----------------------------
+
+if (fullscreenBtn) {
+  fullscreenBtn.addEventListener("click", async () => {
+    try {
+      if (!document.fullscreenElement) {
+        if (videoFrame?.requestFullscreen) {
+          await videoFrame.requestFullscreen();
+        } else if (video.requestFullscreen) {
+          await video.requestFullscreen();
+        }
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (error) {
+      console.error("Fullscreen error:", error);
+    }
+  });
+}
+
+// -----------------------------
+// QUALITY SELECTORS
+// -----------------------------
+
+function updateQualityOptions(sources) {
+  const qualities = sources.map(source => source.quality);
+
+  [qualitySelect, playerQuality].forEach(select => {
+    if (!select) return;
+
+    select.innerHTML = "";
+
+    qualities.forEach(quality => {
+      const option = document.createElement("option");
+      option.value = quality;
+      option.textContent = quality;
+      select.appendChild(option);
+    });
+
+    select.disabled = qualities.length === 0;
+  });
+}
+
+function syncQualitySelectors(quality) {
+  [qualitySelect, playerQuality].forEach(select => {
+    if (select) select.value = quality;
+  });
+}
+
+function loadQuality(quality, preserveTime = true) {
+  const source = currentSources.find(
+    item => String(item.quality) === String(quality)
+  );
+
+  if (!source) return;
+
+  const savedTime = preserveTime ? video.currentTime : 0;
+  const wasPlaying = !video.paused;
+  const token = ++loadToken;
+
+  showStatus("Quality changing...");
+
+  video.src = source.url;
+  video.load();
+
+  syncQualitySelectors(quality);
+
+  video.addEventListener("loadedmetadata", async function onLoaded() {
+    if (token !== loadToken) return;
+
+    video.removeEventListener("loadedmetadata", onLoaded);
+
+    if (savedTime > 0 && savedTime < video.duration) {
+      video.currentTime = savedTime;
+    }
+
+    if (wasPlaying) {
+      try {
+        await video.play();
+      } catch (error) {
+        console.error(error);
+      }
+    }
+
+    showStatus("");
+    updateTime();
+  });
+}
+
+if (qualitySelect) {
+  qualitySelect.addEventListener("change", () => {
+    loadQuality(qualitySelect.value);
+  });
+}
+
+if (playerQuality) {
+  playerQuality.addEventListener("change", () => {
+    loadQuality(playerQuality.value);
+  });
+}
+
+// -----------------------------
+// LOAD VIDEO SOURCES
+// -----------------------------
+
+function loadSources(sources) {
+  currentSources = Array.isArray(sources) ? sources : [];
+
+  updateQualityOptions(currentSources);
+
+  if (!currentSources.length) {
+    showStatus("Video source available nahi hai.");
     video.removeAttribute("src");
     video.load();
-
-    qualitySelect.disabled = true;
-    activeQuality = "";
-
-    statusEl.textContent = "No video quality file is available.";
-    updateTime();
-    updatePlayButtons();
     return;
   }
 
-  qualitySelect.disabled = false;
+  const defaultSource =
+    currentSources.find(item => String(item.quality) === "1080p") ||
+    currentSources.find(item => String(item.quality) === "720p") ||
+    currentSources[0];
 
-  qualities.forEach(quality => {
-    const option = document.createElement("option");
-    option.value = quality;
-    option.textContent = quality;
-    qualitySelect.appendChild(option);
-  });
-
-  const preferred = qualities.includes(activeQuality)
-    ? activeQuality
-    : qualities[0];
-
-  loadQuality(preferred, keepTime);
+  loadQuality(defaultSource.quality, false);
 }
 
-function loadQuality(quality, keepTime = true) {
-  const source = currentSources[quality];
-  if (!source) return;
+// -----------------------------
+// MOVIE / EPISODE PLAYER
+// -----------------------------
 
-  const token = ++qualityLoadToken;
-  const savedTime = keepTime ? video.currentTime || 0 : 0;
-  const wasPlaying = !video.paused;
-
-  activeQuality = quality;
-  qualitySelect.value = quality;
-
-  statusEl.textContent = `Loading ${quality}...`;
-
-  video.pause();
-  video.src = source;
-  video.load();
-
-  video.addEventListener("loadedmetadata", function restore() {
-    if (token !== qualityLoadToken) return;
-
-    if (savedTime > 0 && Number.isFinite(video.duration)) {
-      video.currentTime = Math.min(
-        savedTime,
-        Math.max(0, video.duration - 1)
-      );
-    }
-
-    statusEl.textContent =
-      `${quality} · ${video.videoWidth}×${video.videoHeight}`;
-
-    updateTime();
-
-    if (wasPlaying) {
-      video.play().catch(() => {});
-    }
-  }, { once: true });
-}
-
-function showMovie(item) {
-  movieHero.classList.remove("hidden");
-  infoEl.classList.add("hidden");
-  seriesControls.classList.add("hidden");
-
-  movieTitle.textContent = item.title || "Untitled Movie";
-  movieCategory.textContent = item.category || "MOVIE";
-  movieDescription.textContent =
-    item.description || "Enjoy this movie on NightPlay.";
-
-  if (item.poster) {
-    moviePoster.src = item.poster;
-    moviePoster.style.display = "block";
-  } else {
-    moviePoster.removeAttribute("src");
-    moviePoster.style.display = "none";
+function playItem(item) {
+  if (!item || !Array.isArray(item.sources)) {
+    showStatus("Video source nahi mila.");
+    return;
   }
 
-  playerTitle.textContent = item.title || "Movie Player";
-
-  playMovieBtn.onclick = () => {
-    document.getElementById("playerSection")
-      .scrollIntoView({ behavior: "smooth" });
-
-    if (video.src) {
-      video.play().catch(() => {
-        statusEl.textContent = "Press play to start the movie.";
-      });
-    }
-  };
-
-  loadSources(item.sources || {}, false);
+  currentEpisode = item;
+  loadSources(item.sources);
 }
 
-function populateSeasons(seasons) {
+// -----------------------------
+// MOVIE DETAILS
+// -----------------------------
+
+function displayDetails(data) {
+  if (titleEl) titleEl.textContent = data.title || "Untitled";
+
+  if (descriptionEl) {
+    descriptionEl.textContent = data.description || "";
+  }
+
+  if (posterEl && data.poster) {
+    posterEl.src = data.poster;
+  }
+}
+
+// -----------------------------
+// WEB SERIES
+// -----------------------------
+
+function loadSeasons(seasons) {
+  if (!seasonSelect || !episodeSelect) return;
+
   seasonSelect.innerHTML = "";
+  episodeSelect.innerHTML = "";
+
+  if (!Array.isArray(seasons) || !seasons.length) {
+    seasonSelect.innerHTML = '<option value="">No seasons found</option>';
+    episodeSelect.innerHTML = '<option value="">No episodes found</option>';
+    return;
+  }
 
   seasons.forEach((season, index) => {
     const option = document.createElement("option");
-    option.value = String(index);
-    option.textContent = `Season ${season.number || index + 1}`;
+    option.value = index;
+    option.textContent = season.title || `Season ${index + 1}`;
     seasonSelect.appendChild(option);
+  });
+
+  showEpisodes(0);
+
+  seasonSelect.addEventListener("change", () => {
+    showEpisodes(Number(seasonSelect.value));
   });
 }
 
-function populateEpisodes(season) {
+function showEpisodes(seasonIndex) {
+  if (!episodeSelect || !currentVideoData) return;
+
+  const season = currentVideoData.seasons?.[seasonIndex];
+
   episodeSelect.innerHTML = "";
 
-  const episodes = season.episodes || [];
+  if (!season || !Array.isArray(season.episodes) ||
+      !season.episodes.length) {
+    episodeSelect.innerHTML = '<option value="">No episodes found</option>';
+    return;
+  }
 
-  episodes.forEach((episode, index) => {
+  season.episodes.forEach((episode, index) => {
     const option = document.createElement("option");
-    option.value = String(index);
-    option.textContent =
-      `Episode ${episode.number || index + 1}: ${episode.title || "Untitled"}`;
+    option.value = index;
+    option.textContent = episode.title || `Episode ${index + 1}`;
     episodeSelect.appendChild(option);
   });
 
-  if (episodes.length) {
-    selectEpisode(0);
-  } else {
-    currentEpisode = null;
-    episodeDescription.textContent = "";
-    loadSources({}, false);
-    statusEl.textContent = "No episodes available.";
-  }
+  playEpisode(seasonIndex, 0);
+
+  episodeSelect.onchange = () => {
+    playEpisode(seasonIndex, Number(episodeSelect.value));
+  };
 }
 
-function selectEpisode(index) {
-  const season = currentItem.seasons[Number(seasonSelect.value)];
+function playEpisode(seasonIndex, episodeIndex) {
+  const episode =
+    currentVideoData?.seasons?.[seasonIndex]?.episodes?.[episodeIndex];
 
-  if (!season || !season.episodes[index]) return;
+  if (!episode) return;
 
-  currentEpisode = season.episodes[index];
-
-  episodeDescription.textContent =
-    currentEpisode.description || "No episode description available.";
-
-  playerTitle.textContent = currentEpisode.title || "Episode Player";
-
-  loadSources(currentEpisode.sources || {}, false);
+  playItem(episode);
 }
 
-function showSeries(item) {
-  const seasons = item.seasons || [];
+// -----------------------------
+// RELATED MOVIES
+// -----------------------------
 
-  movieHero.classList.add("hidden");
-  infoEl.classList.remove("hidden");
+function loadRelated(items) {
+  if (!relatedContainer) return;
 
-  if (!seasons.length) {
-    showError("No seasons are available yet.");
-    return;
-  }
+  relatedContainer.innerHTML = "";
 
-  seriesControls.classList.remove("hidden");
+  if (!Array.isArray(items)) return;
 
-  infoEl.innerHTML = `
-    <div class="eyebrow">WEB SERIES · NIGHTPLAY</div>
-    <h1>${escapeHTML(item.title)}</h1>
-    <p class="muted">${escapeHTML(item.description || "")}</p>
-  `;
+  items.forEach(item => {
+    const card = document.createElement("div");
+    card.className = "movie-card";
 
-  populateSeasons(seasons);
-  populateEpisodes(seasons[0]);
-}
-
-function createRelatedCard(item) {
-  const card = document.createElement("a");
-  card.className = "card";
-  card.href = `/watch.html?id=${encodeURIComponent(item.id)}`;
-
-  const poster = document.createElement("div");
-  poster.className = "poster";
-
-  if (item.poster) {
     const img = document.createElement("img");
-    img.src = item.poster;
-    img.alt = item.title || "Movie";
-    img.loading = "lazy";
-    poster.appendChild(img);
-  } else {
-    poster.textContent = "▶";
-  }
+    img.src = item.poster || "";
+    img.alt = item.title || "Movie poster";
 
-  const body = document.createElement("div");
-  body.className = "card-body";
+    const heading = document.createElement("h3");
+    heading.textContent = item.title || "Untitled";
 
-  const title = document.createElement("h3");
-  title.className = "card-title";
-  title.textContent = item.title || "Untitled";
+    card.append(img, heading);
 
-  const description = document.createElement("p");
-  description.className = "card-desc";
-  description.textContent = item.description || "Watch on NightPlay";
-
-  const bottom = document.createElement("div");
-  bottom.className = "card-bottom";
-
-  const tag = document.createElement("span");
-  tag.className = "tag";
-  tag.textContent = item.category || "Movie";
-
-  const play = document.createElement("span");
-  play.className = "play-link";
-  play.textContent = "▶ PLAY";
-
-  bottom.append(tag, play);
-  body.append(title, description, bottom);
-  card.append(poster, body);
-
-  return card;
-}
-
-async function loadRelatedMovies() {
-  try {
-    const response = await fetch("/api/videos");
-    if (!response.ok) throw new Error("Could not load movies.");
-
-    const items = await response.json();
-
-    const movies = items.filter(item =>
-      item.id !== id &&
-      (item.type === "Movie" || item.type === "Legacy Series")
-    ).slice(0, 5);
-
-    relatedMovies.innerHTML = "";
-
-    if (!movies.length) {
-      document.getElementById("relatedSection").classList.add("hidden");
-      return;
-    }
-
-    movies.forEach(item => {
-      relatedMovies.appendChild(createRelatedCard(item));
+    card.addEventListener("click", () => {
+      window.location.href =
+        `watch.html?id=${encodeURIComponent(item.id)}`;
     });
 
-  } catch (error) {
-    console.error("Related movies:", error);
-  }
+    relatedContainer.appendChild(card);
+  });
 }
 
-async function init() {
+// -----------------------------
+// FETCH MOVIE / SERIES
+// -----------------------------
+
+async function loadVideoPage() {
+  const id = getVideoId();
+
   if (!id) {
-    showError("Video not selected.");
+    showStatus("Video ID nahi mila.");
     return;
   }
 
   try {
-    statusEl.textContent = "Loading video...";
+    showStatus("Loading video...");
 
     const response = await fetch(
       `/api/videos/${encodeURIComponent(id)}`
     );
 
     if (!response.ok) {
-      throw new Error("This video could not be found.");
+      throw new Error("Video not found");
     }
 
-    const item = await response.json();
+    const data = await response.json();
 
-    currentItem = item;
-    document.title = `${item.title} — NightPlay`;
+    currentVideoData = data;
+    displayDetails(data);
 
-    if (item.type === "Series" || (item.seasons || []).length > 0) {
-      showSeries(item);
-      document.getElementById("relatedSection").classList.add("hidden");
+    if (data.type === "series") {
+      loadSeasons(data.seasons || []);
     } else {
-      showMovie(item);
-      loadRelatedMovies();
+      playItem(data);
     }
 
+    showStatus("");
   } catch (error) {
-    showError(error.message);
+    console.error("Video loading error:", error);
+    showStatus("This video could not be found.");
   }
 }
 
-qualitySelect.addEventListener("change", () => {
-  loadQuality(qualitySelect.value, true);
-});
-
-seasonSelect.addEventListener("change", () => {
-  const season = currentItem.seasons[Number(seasonSelect.value)];
-  if (season) populateEpisodes(season);
-});
-
-episodeSelect.addEventListener("change", () => {
-  selectEpisode(Number(episodeSelect.value));
-});
+// -----------------------------
+// VIDEO ERROR HANDLING
+// -----------------------------
 
 video.addEventListener("error", () => {
-  statusEl.textContent =
-    "Video could not play. Check the video URL and MP4 format.";
+  if (video.error) {
+    showStatus("Video load nahi ho pa raha. Source URL check karo.");
+  }
 });
 
-updatePlayButtons();
-init();
+// -----------------------------
+// START
+// -----------------------------
+
+loadVideoPage();
