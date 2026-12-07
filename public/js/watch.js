@@ -24,7 +24,7 @@ const playPauseBtn = document.getElementById("playPauseBtn");
 const muteBtn = document.getElementById("muteBtn");
 const fullscreenBtn = document.getElementById("fullscreenBtn");
 const progressBar = document.getElementById("progressBar");
-const videoTime = document.getElementById("videoTime");
+const videoTime = document.getElementById("currentTime");
 const videoFrame = document.getElementById("videoFrame");
 
 const id = new URLSearchParams(location.search).get("id");
