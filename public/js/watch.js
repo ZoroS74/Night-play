@@ -19,11 +19,21 @@ const episodeDescription = document.getElementById("episodeDescription");
 
 const relatedMovies = document.getElementById("relatedMovies");
 
+const centerPlay = document.getElementById("centerPlay");
+const playPauseBtn = document.getElementById("playPauseBtn");
+const muteBtn = document.getElementById("muteBtn");
+const fullscreenBtn = document.getElementById("fullscreenBtn");
+const progressBar = document.getElementById("progressBar");
+const videoTime = document.getElementById("videoTime");
+const videoFrame = document.getElementById("videoFrame");
+
 const id = new URLSearchParams(location.search).get("id");
 
 let currentSources = {};
 let currentItem = null;
 let currentEpisode = null;
+let activeQuality = "";
+let qualityLoadToken = 0;
 
 function escapeHTML(value = "") {
   return String(value).replace(/[&<>"']/g, ch => ({
@@ -44,6 +54,103 @@ function showError(message) {
   statusEl.textContent = message;
 }
 
+function formatTime(seconds) {
+  if (!Number.isFinite(seconds)) return "0:00";
+
+  const mins = Math.floor(seconds / 60);
+  const secs = Math.floor(seconds % 60);
+
+  return `${mins}:${String(secs).padStart(2, "0")}`;
+}
+
+function updateTime() {
+  const current = video.currentTime || 0;
+  const duration = video.duration || 0;
+
+  videoTime.textContent =
+    `${formatTime(current)} / ${formatTime(duration)}`;
+
+  progressBar.value = duration
+    ? (current / duration) * 100
+    : 0;
+}
+
+function updatePlayButtons() {
+  const playing = !video.paused;
+
+  playPauseBtn.textContent = playing ? "❚❚" : "▶";
+  playPauseBtn.setAttribute(
+    "aria-label",
+    playing ? "Pause" : "Play"
+  );
+
+  centerPlay.classList.toggle("is-hidden", playing);
+}
+
+function togglePlay() {
+  if (video.paused) {
+    video.play().catch(() => {
+      statusEl.textContent = "Press play to start the video.";
+    });
+  } else {
+    video.pause();
+  }
+}
+
+function toggleMute() {
+  video.muted = !video.muted;
+  muteBtn.textContent = video.muted ? "🔇" : "🔊";
+}
+
+async function toggleFullscreen() {
+  try {
+    if (!document.fullscreenElement) {
+      if (videoFrame.requestFullscreen) {
+        await videoFrame.requestFullscreen();
+      } else if (video.webkitEnterFullscreen) {
+        video.webkitEnterFullscreen();
+      }
+    } else {
+      await document.exitFullscreen();
+    }
+  } catch (error) {
+    console.error("Fullscreen:", error);
+  }
+}
+
+centerPlay.addEventListener("click", togglePlay);
+playPauseBtn.addEventListener("click", togglePlay);
+muteBtn.addEventListener("click", toggleMute);
+fullscreenBtn.addEventListener("click", toggleFullscreen);
+
+video.addEventListener("click", togglePlay);
+
+video.addEventListener("play", updatePlayButtons);
+video.addEventListener("pause", updatePlayButtons);
+video.addEventListener("ended", updatePlayButtons);
+
+video.addEventListener("timeupdate", updateTime);
+video.addEventListener("loadedmetadata", updateTime);
+video.addEventListener("durationchange", updateTime);
+
+progressBar.addEventListener("input", () => {
+  if (!Number.isFinite(video.duration)) return;
+
+  video.currentTime =
+    (Number(progressBar.value) / 100) * video.duration;
+});
+
+video.addEventListener("volumechange", () => {
+  muteBtn.textContent = video.muted || video.volume === 0
+    ? "🔇"
+    : "🔊";
+});
+
+document.addEventListener("fullscreenchange", () => {
+  fullscreenBtn.textContent =
+    document.fullscreenElement ? "⛶" : "⛶";
+});
+
 function getQualities(sources) {
   return ["1080p", "720p", "480p"]
     .filter(q => sources && sources[q]);
@@ -57,11 +164,18 @@ function loadSources(sources, keepTime = false) {
   qualitySelect.innerHTML = "";
 
   if (!qualities.length) {
+    qualityLoadToken++;
+
     video.pause();
     video.removeAttribute("src");
     video.load();
+
     qualitySelect.disabled = true;
+    activeQuality = "";
+
     statusEl.textContent = "No video quality file is available.";
+    updateTime();
+    updatePlayButtons();
     return;
   }
 
@@ -74,15 +188,23 @@ function loadSources(sources, keepTime = false) {
     qualitySelect.appendChild(option);
   });
 
-  loadQuality(qualities[0], keepTime);
+  const preferred = qualities.includes(activeQuality)
+    ? activeQuality
+    : qualities[0];
+
+  loadQuality(preferred, keepTime);
 }
 
 function loadQuality(quality, keepTime = true) {
   const source = currentSources[quality];
   if (!source) return;
 
+  const token = ++qualityLoadToken;
   const savedTime = keepTime ? video.currentTime || 0 : 0;
   const wasPlaying = !video.paused;
+
+  activeQuality = quality;
+  qualitySelect.value = quality;
 
   statusEl.textContent = `Loading ${quality}...`;
 
@@ -91,6 +213,8 @@ function loadQuality(quality, keepTime = true) {
   video.load();
 
   video.addEventListener("loadedmetadata", function restore() {
+    if (token !== qualityLoadToken) return;
+
     if (savedTime > 0 && Number.isFinite(video.duration)) {
       video.currentTime = Math.min(
         savedTime,
@@ -101,7 +225,11 @@ function loadQuality(quality, keepTime = true) {
     statusEl.textContent =
       `${quality} · ${video.videoWidth}×${video.videoHeight}`;
 
-    if (wasPlaying) video.play().catch(() => {});
+    updateTime();
+
+    if (wasPlaying) {
+      video.play().catch(() => {});
+    }
   }, { once: true });
 }
 
@@ -336,8 +464,8 @@ episodeSelect.addEventListener("change", () => {
 
 video.addEventListener("error", () => {
   statusEl.textContent =
-    "Video could not play. Try another quality or H.264 + AAC MP4.";
+    "Video could not play. Check the video URL and MP4 format.";
 });
 
+updatePlayButtons();
 init();
-      
