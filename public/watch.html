@@ -1,61 +1,84 @@
 
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
+  <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090c10">
+  <meta name="theme-color" content="#080b12">
   <title>Watching — NightPlay</title>
   <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
+<body class="watch-page">
 
-  <header class="topbar wrap">
-    <a class="brand" href="/">
-      <span class="brand-mark">▶</span> NIGHTPLAY
-    </a>
-    <a class="back-link" href="/">← Back to library</a>
-  </header>
+<header class="topbar wrap">
+  <a class="brand" href="/">
+    <span class="brand-mark">▶</span> NIGHTPLAY
+  </a>
+  <a class="back-link" href="/">← Back to library</a>
+</header>
 
-  <main class="wrap watch-wrap">
+<main class="wrap watch-wrap">
 
-    <div id="watchInfo" class="watch-info">
-      <div class="eyebrow">NOW PLAYING</div>
-      <h1>Loading…</h1>
+  <!-- Movie hero -->
+  <section id="movieHero" class="movie-hero">
+    <div class="movie-poster">
+      <img id="moviePoster" src="" alt="Movie Poster">
     </div>
 
-    <!-- Series episode selection -->
-    <section id="seriesControls" class="panel hidden">
-      <h2>Choose Episode</h2>
-
-      <div class="form-grid">
-        <label>
-          Season
-          <select id="seasonSelect">
-            <option value="">Select Season</option>
-          </select>
-        </label>
-
-        <label>
-          Episode
-          <select id="episodeSelect">
-            <option value="">Select Episode</option>
-          </select>
-        </label>
+    <div class="movie-details">
+      <div class="eyebrow">NIGHTPLAY ORIGINAL</div>
+      <h1 id="movieTitle">Loading...</h1>
+      <div class="movie-meta">
+        <span id="movieCategory">MOVIE</span>
+        <span>HD STREAMING</span>
       </div>
+      <p id="movieDescription"></p>
 
-      <p id="episodeDescription" class="hint"></p>
-    </section>
+      <button id="playMovieBtn" class="btn btn-primary">
+        ▶ Play Movie
+      </button>
+    </div>
+  </section>
 
-    <!-- Video player -->
-    <section class="video-frame">
-      <video
-        id="video"
-        controls
-        playsinline
-        preload="metadata">
-      </video>
-    </section>
+  <!-- Series information -->
+  <div id="watchInfo" class="watch-info hidden"></div>
+
+  <!-- Series episode selection -->
+  <section id="seriesControls" class="panel hidden">
+    <h2>Choose Episode</h2>
+
+    <div class="form-grid">
+      <label>
+        Season
+        <select id="seasonSelect">
+          <option value="">Select Season</option>
+        </select>
+      </label>
+
+      <label>
+        Episode
+        <select id="episodeSelect">
+          <option value="">Select Episode</option>
+        </select>
+      </label>
+    </div>
+
+    <p id="episodeDescription" class="hint"></p>
+  </section>
+
+  <!-- Video player -->
+  <section id="playerSection" class="player-section">
+    <div class="player-heading">
+      <div>
+        <div class="eyebrow">NOW STREAMING</div>
+        <h2 id="playerTitle">Movie Player</h2>
+      </div>
+      <span class="hd-badge">HD</span>
+    </div>
+
+    <div class="video-frame" id="videoFrame">
+      <video id="video" controls playsinline preload="metadata"></video>
+    </div>
 
     <div class="player-tools">
       <label class="quality-select">
@@ -69,14 +92,28 @@
         Select a video to play.
       </span>
     </div>
+  </section>
 
-    <p class="hint">
-      If one quality does not play, try another encode.
-      For best compatibility use H.264 + AAC MP4.
-    </p>
+  <!-- Related movies -->
+  <section id="relatedSection" class="related-section">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">KEEP WATCHING</div>
+        <h2>More to Explore</h2>
+      </div>
+      <a href="/#movies" class="back-link">View All →</a>
+    </div>
 
-  </main>
+    <div id="relatedMovies" class="grid"></div>
+  </section>
 
-  <script src="/js/watch.js"></script>
+</main>
+
+<footer class="footer wrap">
+  <span>© NightPlay</span>
+  <span>Your Entertainment Destination</span>
+</footer>
+
+<script src="/js/watch.js"></script>
 </body>
 </html>
