@@ -71,46 +71,55 @@
 
     <div class="video-frame" id="videoFrame">
 
-      <video
-        id="video"
-        playsinline
-        preload="metadata"
-      ></video>
+      <video id="video" playsinline preload="metadata"></video>
 
-      <button
-        id="centerPlay"
-        class="center-play"
-        aria-label="Play video"
-      >▶</button>
+      <button id="centerPlay" class="center-play" aria-label="Play">
+        ▶
+      </button>
 
       <div class="custom-controls">
 
         <div class="control-top">
+
           <button id="playPauseBtn" class="control-btn" aria-label="Play">
             ▶
           </button>
 
-          <span id="videoTime">0:00 / 0:00</span>
+          <span id="currentTime">0:00 / 0:00</span>
 
           <div class="control-spacer"></div>
+
+          <select id="playerQuality" aria-label="Player quality">
+            <option value="">Auto</option>
+          </select>
 
           <button id="muteBtn" class="control-btn" aria-label="Mute">
             🔊
           </button>
 
+          <input
+            id="volumeSlider"
+            type="range"
+            min="0"
+            max="1"
+            step="0.05"
+            value="1"
+            aria-label="Volume"
+          >
+
           <button id="fullscreenBtn" class="control-btn" aria-label="Fullscreen">
             ⛶
           </button>
+
         </div>
 
         <input
-          type="range"
           id="progressBar"
           class="progress-bar"
+          type="range"
           min="0"
           max="100"
           value="0"
-          step="0.1"
           aria-label="Video progress"
         >
 
