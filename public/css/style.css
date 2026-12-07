@@ -659,3 +659,64 @@ button {
     align-items: flex-start;
   }
 }
+
+
+/* ADMIN DASHBOARD FIX */
+
+.hidden {
+  display: none !important;
+}
+
+.admin-page {
+  min-height: 100vh;
+  background: #080808;
+  color: #ffffff;
+}
+
+.admin-page .admin-wrap {
+  max-width: 1050px;
+  padding-top: 30px;
+  padding-bottom: 50px;
+}
+
+.admin-page .panel {
+  display: block;
+  padding: 24px;
+  margin: 22px 0;
+  background: #151515;
+  border: 1px solid #e50914;
+  border-radius: 12px;
+}
+
+.admin-page .admin-library {
+  display: grid;
+  gap: 12px;
+}
+
+.admin-page .admin-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+  padding: 15px;
+  background: #241010;
+  border: 1px solid #65151a;
+  border-radius: 8px;
+}
+
+.admin-page .admin-row small {
+  display: block;
+  color: #aaaaaa;
+}
+
+.admin-page .delete-btn {
+  padding: 9px 14px;
+  color: white;
+  background: #e50914;
+  border: none;
+  border-radius: 6px;
+}
+
+.admin-page .form-message {
+  color: #ff555d;
+}
