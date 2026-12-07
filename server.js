@@ -21,6 +21,7 @@ for (const dir of [UPLOAD_DIR, DATA_DIR]) {
 if (!fs.existsSync(CATALOG_FILE)) fs.writeFileSync(CATALOG_FILE, "[]", "utf8");
 
 app.disable("x-powered-by");
+app.set("trust proxy", 1);
 app.use(express.json({ limit: "1mb" }));
 app.use(session({
   name: "nightplay.sid",
@@ -113,7 +114,17 @@ app.post("/api/admin/login", (req, res) => {
     return res.status(401).json({ error: "Incorrect password." });
   }
   req.session.isAdmin = true;
+
+req.session.save((err) => {
+  if (err) {
+    console.error("Session save error:", err);
+    return res.status(500).json({
+      error: "Could not save admin session."
+    });
+  }
+
   res.json({ ok: true });
+});
 });
 
 app.post("/api/admin/logout", requireAdmin, (req, res) => {
