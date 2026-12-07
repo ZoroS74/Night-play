@@ -455,3 +455,49 @@
     flex-direction: column;
   }
 }
+
+
+/* ==========================================
+   NIGHTPLAY GLOBAL BACKGROUND FIX
+========================================== */
+
+html {
+  min-height: 100%;
+  background: #080b12;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  color: #ffffff;
+  background:
+    radial-gradient(
+      ellipse at top,
+      #17213a 0%,
+      #0d1422 45%,
+      #080b12 100%
+    );
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  background-size: cover;
+}
+
+/* Homepage sections transparent */
+main,
+#movies,
+#series,
+.movie-section,
+.series-section {
+  background-color: transparent;
+}
+
+/* Watch page background */
+.watch-page {
+  min-height: 100vh;
+  background:
+    radial-gradient(
+      ellipse at top,
+      #17213a 0%,
+      #080b12 65%
+    );
+}
