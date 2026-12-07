@@ -1064,3 +1064,35 @@ body.admin-page .admin-wrap {
 body.admin-page .panel {
   background: rgba(17, 26, 41, 0.94) !important;
 }
+
+
+/* ADMIN DASHBOARD BACKGROUND */
+
+html,
+body.admin-page {
+  width: 100%;
+  min-height: 100vh;
+  margin: 0;
+  background-color: #080b12 !important;
+}
+
+body.admin-page {
+  background-image: radial-gradient(
+    ellipse at 50% 0%,
+    #26385e 0%,
+    #111a2b 50%,
+    #080b12 100%
+  ) !important;
+  background-repeat: no-repeat !important;
+  background-size: cover !important;
+  background-attachment: fixed !important;
+}
+
+body.admin-page > main,
+body.admin-page > header {
+  background: transparent !important;
+}
+
+body.admin-page .panel {
+  background: rgba(17, 26, 41, 0.92) !important;
+}
