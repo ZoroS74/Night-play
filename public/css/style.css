@@ -1,19 +1,27 @@
 
-/* =================================
-   NIGHTPLAY PREMIUM MAIN THEME
-================================= */
+/* ==========================================
+   NIGHTPLAY PREMIUM STREAMING WEBSITE
+   Complete Main Stylesheet
+========================================== */
+
+/* ROOT */
 
 :root {
   --bg: #080b12;
-  --panel: #101725;
-  --card: #111a29;
+  --bg2: #0d1421;
+  --panel: #111a29;
+  --panel2: #182337;
   --text: #ffffff;
   --muted: #9ba8bb;
   --accent: #8b5cf6;
+  --accent2: #a78bfa;
   --border: #ffffff18;
+  --radius: 16px;
 }
 
 * {
+  margin: 0;
+  padding: 0;
   box-sizing: border-box;
 }
 
@@ -22,10 +30,11 @@ html {
 }
 
 body {
-  margin: 0;
   background: var(--bg);
   color: var(--text);
-  font-family: Arial, sans-serif;
+  font-family: Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+  line-height: 1.5;
 }
 
 a {
@@ -33,120 +42,161 @@ a {
   text-decoration: none;
 }
 
-button, input, select {
+button,
+input,
+select,
+textarea {
   font: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+img {
+  max-width: 100%;
 }
 
 .wrap {
   width: min(1180px, 92%);
-  margin: auto;
+  margin-left: auto;
+  margin-right: auto;
 }
 
-/* HEADER */
+/* ==========================================
+   HEADER
+========================================== */
 
 .topbar {
   min-height: 82px;
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  align-items: center;
+  gap: 25px;
+  border-bottom: 1px solid var(--border);
 }
 
 .brand {
+  display: flex;
+  align-items: center;
   font-size: 25px;
   font-weight: 900;
   letter-spacing: 2px;
+  white-space: nowrap;
 }
 
 .brand-mark {
-  color: var(--accent);
-  margin-right: 8px;
+  color: var(--accent2);
+  font-size: 28px;
+  margin-right: 9px;
 }
 
 .nav {
   display: flex;
-  gap: 28px;
   align-items: center;
+  gap: 30px;
 }
 
 .nav a {
   color: var(--muted);
-  font-size: 15px;
+  font-size: 14px;
+  font-weight: 600;
+  transition: .2s;
 }
 
 .nav a:hover {
   color: white;
 }
 
-.admin-link {
-  padding: 10px 17px;
+.nav .admin-link {
+  padding: 10px 18px;
+  color: white;
   border: 1px solid var(--border);
   border-radius: 10px;
+  background: var(--panel);
 }
 
-/* HERO */
+/* ==========================================
+   HERO SECTION
+========================================== */
 
 .hero {
-  padding: 85px 0 65px;
   text-align: center;
+  padding-top: 100px;
+  padding-bottom: 85px;
 }
 
 .eyebrow {
-  color: #a78bfa;
+  color: var(--accent2);
   font-size: 12px;
-  font-weight: bold;
+  font-weight: 800;
   letter-spacing: 3px;
 }
 
 .hero h1 {
-  font-size: clamp(38px, 7vw, 72px);
-  line-height: 1.1;
-  margin: 22px 0;
+  font-size: clamp(40px, 7vw, 76px);
   font-weight: 900;
+  line-height: 1.12;
+  margin: 22px 0;
+  letter-spacing: -2px;
 }
 
 .hero h1 span {
   display: block;
-  color: #a78bfa;
+  color: var(--accent2);
 }
 
-.hero p {
+.hero > p {
   color: var(--muted);
   font-size: 17px;
-  line-height: 1.7;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.8;
 }
 
+/* SEARCH */
+
 .search-row {
+  max-width: 650px;
+  margin: 35px auto 25px;
   display: flex;
-  max-width: 620px;
-  margin: 35px auto 22px;
-  gap: 10px;
+  gap: 12px;
 }
 
 .search-row input {
   flex: 1;
   min-width: 0;
-  padding: 17px;
-  border-radius: 12px;
-  border: 1px solid var(--border);
+  height: 58px;
+  padding: 0 20px;
   background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 12px;
   color: white;
   outline: none;
+  font-size: 15px;
 }
 
 .search-row input:focus {
   border-color: var(--accent);
+  box-shadow: 0 0 15px #8b5cf633;
 }
+
+.search-row input::placeholder {
+  color: #77849a;
+}
+
+/* BUTTONS */
 
 .btn {
   display: inline-flex;
-  align-items: center;
   justify-content: center;
+  align-items: center;
+  padding: 14px 25px;
   border: none;
   border-radius: 11px;
-  padding: 14px 24px;
-  cursor: pointer;
-  font-weight: bold;
+  font-size: 14px;
+  font-weight: 800;
+  transition: .2s;
 }
 
 .btn-primary {
@@ -156,7 +206,10 @@ button, input, select {
 
 .btn-primary:hover {
   background: #7040d8;
+  transform: translateY(-2px);
 }
+
+/* HERO TAGS */
 
 .hero-tags {
   display: flex;
@@ -166,154 +219,250 @@ button, input, select {
 }
 
 .hero-tags span {
-  padding: 9px 16px;
-  border-radius: 30px;
-  background: #ffffff0d;
+  padding: 9px 18px;
   color: var(--muted);
-  font-size: 13px;
+  background: #ffffff0b;
+  border: 1px solid var(--border);
+  border-radius: 30px;
+  font-size: 12px;
 }
 
-/* FEATURED */
+/* ==========================================
+   FEATURED SECTION
+========================================== */
 
 .featured-section {
-  padding: 55px;
+  min-height: 290px;
+  padding: 50px;
   margin-bottom: 65px;
-  border-radius: 22px;
   border: 1px solid var(--border);
+  border-radius: 22px;
+
   background:
-    radial-gradient(circle at 85% 20%, #7040d855, transparent 40%),
-    linear-gradient(120deg, #151e30, #0b101b);
+    radial-gradient(
+      circle at 85% 20%,
+      #8b5cf655,
+      transparent 42%
+    ),
+    linear-gradient(120deg, #172238, #0b101b);
 }
 
 .featured-content {
-  max-width: 560px;
+  max-width: 600px;
+  min-height: 190px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 14px;
 }
 
 .featured-content h2 {
-  font-size: 38px;
-  margin: 15px 0;
+  font-size: clamp(28px, 4vw, 43px);
+  font-weight: 900;
 }
 
 .featured-content p {
   color: var(--muted);
-  line-height: 1.7;
-  margin-bottom: 25px;
+  font-size: 15px;
+  line-height: 1.8;
 }
 
-/* CATALOG */
+/* ==========================================
+   MOVIE AND SERIES SECTIONS
+========================================== */
 
 .catalog-section {
   padding: 25px 0 65px;
-  scroll-margin-top: 25px;
+  scroll-margin-top: 30px;
 }
 
 .section-heading {
   display: flex;
-  align-items: center;
   justify-content: space-between;
-  margin-bottom: 28px;
+  align-items: center;
+  margin-bottom: 30px;
+  gap: 15px;
 }
 
 .section-heading h2 {
   font-size: 32px;
-  margin: 10px 0 0;
+  margin-top: 8px;
+  font-weight: 900;
 }
 
 .count {
   color: var(--muted);
-  font-size: 14px;
+  font-size: 13px;
+  white-space: nowrap;
 }
+
+/* GRID */
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: 22px;
 }
 
-.empty {
+/* ==========================================
+   MOVIE CARDS
+========================================== */
+
+.card {
+  min-width: 0;
+  overflow: hidden;
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  transition: .25s ease;
+}
+
+.card:hover {
+  transform: translateY(-7px);
+  border-color: var(--accent);
+  box-shadow: 0 15px 35px #0008;
+}
+
+.card > a {
+  display: block;
+  color: white;
+}
+
+/* POSTER */
+
+.poster {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  background:
+    linear-gradient(135deg, #202d45, #101725);
+}
+
+.poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s;
+}
+
+.card:hover .poster img {
+  transform: scale(1.06);
+}
+
+.poster span {
+  color: var(--accent2);
+  font-size: 48px;
+}
+
+/* CARD BODY */
+
+.card-body {
+  padding: 15px;
+}
+
+.card-title {
+  color: white;
+  font-size: 16px;
+  font-weight: 800;
+  margin-bottom: 8px;
+  overflow-wrap: anywhere;
+}
+
+.card-desc {
   color: var(--muted);
-  padding: 25px 0;
-  text-align: center;
+  font-size: 12px;
+  line-height: 1.6;
+
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+
+  min-height: 39px;
+}
+
+.card-bottom {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+  margin-top: 15px;
+}
+
+.tag {
+  color: #c4b5fd;
+  background: #8b5cf626;
+  padding: 6px 9px;
+  border-radius: 7px;
+  font-size: 10px;
+}
+
+.play-link {
+  color: white;
+  font-size: 10px;
+  font-weight: 900;
+}
+
+/* EMPTY MESSAGE */
+
+.empty {
   grid-column: 1 / -1;
+  width: 100%;
+  text-align: center;
+  padding: 35px 15px;
+  color: var(--muted);
+  background: #ffffff05;
+  border: 1px dashed var(--border);
+  border-radius: 12px;
 }
 
 .hidden {
   display: none !important;
 }
 
-/* MOVIE CARDS */
-
-.movie-card {
-  overflow: hidden;
-  background: var(--card);
-  border: 1px solid var(--border);
-  border-radius: 15px;
-  transition: .25s;
-}
-
-.movie-card:hover {
-  transform: translateY(-6px);
-  border-color: #a78bfa80;
-}
-
-.movie-card img,
-.movie-poster {
-  display: block;
-  width: 100%;
-  aspect-ratio: 2 / 3;
-  object-fit: cover;
-  background: #182235;
-}
-
-.movie-info {
-  padding: 14px;
-}
-
-.movie-info h3 {
-  margin: 0 0 8px;
-  font-size: 16px;
-}
-
-.movie-info p {
-  color: var(--muted);
-  font-size: 13px;
-  line-height: 1.5;
-}
-
-.movie-info a {
-  display: inline-block;
-  margin-top: 8px;
-  color: #a78bfa;
-  font-weight: bold;
-}
-
-/* FOOTER */
+/* ==========================================
+   FOOTER
+========================================== */
 
 .footer {
-  padding: 35px 0;
-  margin-top: 50px;
+  padding-top: 35px;
+  padding-bottom: 35px;
+  margin-top: 45px;
   border-top: 1px solid var(--border);
+
   display: flex;
   justify-content: space-between;
+  align-items: center;
   flex-wrap: wrap;
   gap: 25px;
+
   color: var(--muted);
 }
 
 .footer strong {
   color: white;
+  font-size: 19px;
   letter-spacing: 2px;
 }
 
 .footer p {
-  font-size: 13px;
+  font-size: 12px;
+  margin-top: 6px;
 }
 
 .footer a {
-  color: #a78bfa;
+  color: var(--accent2);
 }
 
-/* VIDEO PLAYER */
+/* ==========================================
+   PREMIUM VIDEO PLAYER
+========================================== */
 
 .video-frame {
   position: relative;
@@ -354,6 +503,11 @@ button, input, select {
   z-index: 3;
 }
 
+.center-play:hover {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: white;
+}
+
 .center-play.is-hidden {
   display: none;
 }
@@ -365,7 +519,7 @@ button, input, select {
   bottom: 0;
   padding: 35px 25px 18px;
   color: white;
-  background: linear-gradient(transparent, #000d);
+  background: linear-gradient(transparent, #000e);
   z-index: 2;
 }
 
@@ -373,10 +527,13 @@ button, input, select {
   display: flex;
   align-items: center;
   gap: 15px;
+  min-height: 40px;
 }
 
 .control-top span {
   font-size: 15px;
+  font-weight: 500;
+  white-space: nowrap;
 }
 
 .control-btn {
@@ -385,8 +542,16 @@ button, input, select {
   background: transparent;
   border: none;
   color: white;
-  font-size: 23px;
+  font-size: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   cursor: pointer;
+  border-radius: 8px;
+}
+
+.control-btn:hover {
+  background: #ffffff20;
 }
 
 .control-spacer {
@@ -396,9 +561,33 @@ button, input, select {
 .progress-bar {
   display: block;
   width: 100%;
-  margin-top: 14px;
-  accent-color: white;
+  height: 7px;
+  margin: 14px 0 0;
+  padding: 0;
+  border: none;
+  border-radius: 20px;
+  appearance: none;
+  -webkit-appearance: none;
+  background: #777;
   cursor: pointer;
+  accent-color: white;
+}
+
+.progress-bar::-webkit-slider-thumb {
+  appearance: none;
+  -webkit-appearance: none;
+  width: 20px;
+  height: 20px;
+  background: white;
+  border-radius: 50%;
+}
+
+.progress-bar::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  background: white;
+  border: none;
+  border-radius: 50%;
 }
 
 .video-frame:fullscreen {
@@ -407,6 +596,7 @@ button, input, select {
   max-height: none;
   aspect-ratio: auto;
   border-radius: 0;
+  border: none;
 }
 
 .video-frame:fullscreen video {
@@ -428,40 +618,73 @@ button, input, select {
   align-items: center;
   gap: 15px;
   color: var(--muted);
+  font-size: 15px;
 }
 
 .quality-select select {
-  min-width: 140px;
-  padding: 12px;
+  width: auto;
+  min-width: 150px;
+  min-height: 48px;
+  padding: 10px 15px;
   background: var(--panel);
   border: 1px solid var(--border);
   border-radius: 10px;
   color: white;
 }
 
-/* MOBILE */
+#playerStatus {
+  color: var(--muted);
+  font-size: 13px;
+}
 
-@media (max-width: 650px) {
-  .topbar {
-    flex-direction: column;
-    padding: 20px 0;
-  }
+/* ==========================================
+   MOBILE RESPONSIVE
+========================================== */
 
-  .nav {
-    gap: 15px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .nav a {
-    font-size: 13px;
+@media (max-width: 900px) {
+  .grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 
   .hero {
-    padding: 55px 0;
+    padding-top: 75px;
+  }
+}
+
+@media (max-width: 650px) {
+
+  .topbar {
+    flex-direction: column;
+    justify-content: center;
+    padding: 20px 0;
+    gap: 18px;
   }
 
-  .hero p {
+  .brand {
+    font-size: 23px;
+  }
+
+  .nav {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 17px;
+  }
+
+  .nav a {
+    font-size: 12px;
+  }
+
+  .hero {
+    padding-top: 55px;
+    padding-bottom: 55px;
+  }
+
+  .hero h1 {
+    font-size: 40px;
+    letter-spacing: -1px;
+  }
+
+  .hero > p {
     font-size: 14px;
   }
 
@@ -469,12 +692,27 @@ button, input, select {
     flex-direction: column;
   }
 
+  .search-row input,
+  .search-row button {
+    width: 100%;
+    min-height: 52px;
+  }
+
   .featured-section {
-    padding: 28px;
+    padding: 25px;
+    min-height: 240px;
+  }
+
+  .featured-content {
+    min-height: 190px;
   }
 
   .featured-content h2 {
     font-size: 28px;
+  }
+
+  .section-heading h2 {
+    font-size: 25px;
   }
 
   .grid {
@@ -482,16 +720,26 @@ button, input, select {
     gap: 12px;
   }
 
-  .movie-info {
+  .card-body {
     padding: 10px;
   }
 
-  .movie-info h3 {
+  .card-title {
     font-size: 14px;
+  }
+
+  .card-desc {
+    font-size: 11px;
+  }
+
+  .tag,
+  .play-link {
+    font-size: 9px;
   }
 
   .footer {
     flex-direction: column;
+    align-items: flex-start;
   }
 
   .video-frame {
@@ -501,7 +749,7 @@ button, input, select {
   .center-play {
     width: 65px;
     height: 65px;
-    font-size: 26px;
+    font-size: 25px;
   }
 
   .custom-controls {
@@ -512,18 +760,50 @@ button, input, select {
     gap: 8px;
   }
 
+  .control-top span {
+    font-size: 11px;
+  }
+
   .control-btn {
     min-width: 30px;
     min-height: 30px;
     font-size: 18px;
   }
 
-  .player-tools,
-  .quality-select {
-    width: 100%;
+  .progress-bar {
+    height: 5px;
+    margin-top: 8px;
+  }
+
+  .progress-bar::-webkit-slider-thumb {
+    width: 15px;
+    height: 15px;
+  }
+
+  .progress-bar::-moz-range-thumb {
+    width: 15px;
+    height: 15px;
+  }
+
+  .player-tools {
+    align-items: flex-start;
+    flex-direction: column;
   }
 
   .quality-select {
+    width: 100%;
     justify-content: space-between;
   }
+
+  .quality-select select {
+    min-width: 120px;
+    min-height: 45px;
+    font-size: 13px;
+  }
+
+  #playerStatus {
+    font-size: 11px;
+  }
 }
+
+/* END NIGHTPLAY STYLESHEET */
